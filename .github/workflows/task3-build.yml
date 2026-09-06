@@ -1,0 +1,25 @@
+name: Build Task 3
+on:
+  push:
+    branches: [task3-build]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install pandas numpy matplotlib scikit-learn joblib nbformat nbconvert
+      - name: Download California Housing data
+        run: |
+          mkdir -p task3_build/data
+          curl -L --fail -o task3_build/data/california_housing.csv https://github.com/CodeSignal-Learn/course_building-aws-sagemaker/releases/latest/download/california_housing.csv
+      - name: Run Task 3
+        run: python task3_build/run_task3.py
+      - name: Upload Task 3 results
+        uses: actions/upload-artifact@v4
+        with:
+          name: task3-results
+          path: task3_build/
